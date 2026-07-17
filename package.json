@@ -3,17 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-modal": "^3.11.1",
-    "react-scripts": "^3.2.0",
-    "superagent": "^4.0.0-beta.5"
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-modal": "^3.16.3",
+    "react-scripts": "^5.0.1",
+    "superagent": "^10.3.0",
+    "hompage":"."
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "test:coverage":"react-scripts test --watchAll=false --coverage",
+    "eject": "react-scripts eject",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -23,5 +27,26 @@
     "not dead",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/app/**/*.js",
+      "src/api/**/*.js",
+      "src/components/**/*.js",
+      "src/utils/**/*.js",
+      "!src/components/**/index.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
+  }
 }

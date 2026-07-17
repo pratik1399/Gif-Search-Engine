@@ -1,44 +1,88 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# NLP Based GIF Recommendation System
 
-## Available Scripts
+This project converts a normal GIF search app into a simple AI/NLP project. Instead of only searching the exact word typed by the user, the app analyzes a sentence, detects the user's emotion and intent, extracts useful keywords, and then recommends GIFs using the Giphy API.
 
-In the project directory, you can run:
+## Project Idea
 
-### `npm start`
+Users can type natural language text such as:
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- `I passed my exam and feel amazing`
+- `I am stressed because of my project deadline`
+- `That moment when Monday starts again`
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+The app performs lightweight NLP analysis and generates a better GIF search query.
 
-### `npm test`
+## NLP Features
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Emotion detection: happy, sad, angry, surprised, tired, stressed, neutral
+- Intent detection: reaction, celebration, support, work, study, general
+- Keyword extraction from the user's sentence
+- Negation handling for simple cases such as `not happy`
+- Confidence score based on matched emotion words and extracted keywords
+- GIF recommendation based on the generated NLP search query
 
-### `npm run build`
+## How It Works
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. The user enters a sentence in the React frontend.
+2. `src/utils/nlpAnalyzer.js` tokenizes the sentence.
+3. The analyzer compares tokens with emotion and intent lexicons.
+4. It extracts important keywords and creates a search query.
+5. `src/api/giphyApi.js` sends that generated query to the Giphy API.
+6. Recommended GIFs are displayed in a responsive grid.
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+## Folder Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+public/
+  index.html
+src/
+  api/
+    giphyApi.js
+    giphyApi.test.js
+  app/
+    App.js
+    App.test.js
+  components/
+    AnalysisPanel/
+    GifItem/
+    GifList/
+    GifModal/
+    SearchBar/
+  styles/
+    app.css
+  utils/
+    nlpAnalyzer.js
+    nlpAnalyzer.test.js
+```
 
-### `npm run eject`
+## Tech Stack
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- React
+- JavaScript
+- Giphy API
+- Rule-based NLP
+- CSS
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Run Locally
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm install
+npm start
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Open `http://localhost:3000` in your browser.
 
-## Learn More
+## Test and Build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run test:coverage
+npm run build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Future Scope
+
+- Replace the rule-based analyzer with a trained ML model.
+- Add a Python Flask or FastAPI backend.
+- Use Hugging Face Transformers for stronger sentiment analysis.
+- Store clicked GIFs and build a recommendation system.
+- Add user history and personalized recommendations.
