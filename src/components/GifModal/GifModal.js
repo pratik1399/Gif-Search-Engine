@@ -9,18 +9,22 @@ const GifModal = props => {
   return (
     <Modal
       isOpen={props.modalIsOpen}
-      onRequestClose={() => props.onRequestClose()}
+      onRequestClose={props.onRequestClose}
+      ariaHideApp={false}
     >
       <div className="gif-modal">
-        <img src={props.selectedGif.images.original.url} alt="" />
+        <img
+          src={props.selectedGif.images.original.url}
+          alt={props.selectedGif.title || "Selected recommended GIF"}
+        />
         <p>
           <strong>Source:</strong>{" "}
-          <a href={props.selectedGif.source}>{props.selectedGif.source}</a>
+          <a href={props.selectedGif.source}>{props.selectedGif.source || "Giphy"}</a>
         </p>
         <p>
           <strong>Rating:</strong> {props.selectedGif.rating}
         </p>
-        <button onClick={() => props.onRequestClose()}>close</button>
+        <button onClick={() => props.onRequestClose()}>Close</button>
       </div>
     </Modal>
   );

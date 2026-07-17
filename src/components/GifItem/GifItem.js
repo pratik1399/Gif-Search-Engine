@@ -6,7 +6,7 @@ class GifItem extends React.Component {
       <div className="gif-item">
         <img
           src={this.props.gif.images.downsized.url}
-          alt=""
+          alt={this.props.gif.title || "Recommended GIF"}
           onClick={() => this.props.onGifSelect(this.props.gif)}
         />
       </div>

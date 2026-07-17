@@ -14,8 +14,10 @@ class SearchBar extends React.Component {
   render() {
     return (
       <div className="search">
+        <label htmlFor="nlp-search">Enter a mood, reaction, or sentence</label>
         <input
-          placeholder="Enter text to search for gifs!"
+          id="nlp-search"
+          placeholder="Example: I passed my exam and feel amazing"
           onChange={event => this.onInputChange(event.target.value)}
         />
       </div>
